@@ -2,7 +2,7 @@
   "name": "rdfscope",
   "displayName": "RDFscope \u2014 RDF Explorer",
   "description": "Browse Turtle and RDF files as interactive graphs, inspect RDF terms, and query with SPARQL.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "rvben",
   "license": "MIT",
   "repository": {

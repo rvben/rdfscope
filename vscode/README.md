@@ -5,7 +5,7 @@ IRIs and literal datatypes, search resources, and run read-only SPARQL queries.
 The Rust RDF engine runs locally in a WebAssembly worker. No server, executable,
 account, telemetry, or network connection is required to browse files.
 
-Download the VSIX from the [preview release](https://github.com/rvben/rdfscope/releases/tag/vscode-v0.1.0)
+Download the VSIX from the [preview release](https://github.com/rvben/rdfscope/releases/tag/vscode-v0.1.1)
 and use **Extensions → Install from VSIX**. Marketplace publication uses the
 pre-release channel under `rvben.rdfscope`. Preview releases may change as the
 extension evolves.

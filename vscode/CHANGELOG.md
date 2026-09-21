@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — Preview
+
+- Follow one exact predicate statement from the connection browser while preserving its named graph, instead of adding every matching statement.
+
 ## 0.1.0 — Preview
 
 - Explore Turtle, RDF/XML, TriG, N-Triples, N-Quads, and JSON-LD files inside VS Code.

@@ -89,7 +89,7 @@ See [Build, test, and deploy the browser demo](docs/browser-demo.md).
 
 ## VS Code extension
 
-Download the VSIX from the [VS Code preview release](https://github.com/rvben/rdfscope/releases/tag/vscode-v0.1.0)
+Download the VSIX from the [VS Code preview release](https://github.com/rvben/rdfscope/releases/tag/vscode-v0.1.1)
 and use **Extensions → Install from VSIX**. Right-click a Turtle or RDF file to explore
 it in VS Code, inspect terms, and run SPARQL. The text editor remains the default;
 browsing does not modify your file.

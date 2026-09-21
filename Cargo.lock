@@ -1379,7 +1379,7 @@ dependencies = [
 
 [[package]]
 name = "rdfscope"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "axum",
  "clap",
@@ -1397,7 +1397,7 @@ dependencies = [
 
 [[package]]
 name = "rdfscope-browser"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "rdfscope",
  "serde_json",

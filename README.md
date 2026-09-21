@@ -12,7 +12,7 @@ Explore the sample or open your own RDF file. No installation; your data stays i
 
 RDFscope is a Rust application with an embedded React interface and an in-process Oxigraph store. The built executable needs no Node.js, database server, Docker, or internet connection to explore local files.
 
-**Status: early release (alpha maturity).** Version 0.1.0 is intended for developer
+**Status: early release (alpha maturity).** Version 0.1.1 is intended for developer
 exploration and feedback. Features, APIs, and saved workspace formats may change
 before 1.0. Keep your original RDF files; the store is disposable and in memory.
 See [Data and operating limits](#data-and-operating-limits) before loading a dataset.
@@ -23,7 +23,7 @@ With [uv installed](https://docs.astral.sh/uv/getting-started/installation/), tr
 bundled demo without a permanent install:
 
 ```sh
-uvx rdfscope@0.1.0
+uvx rdfscope@0.1.1
 ```
 
 This opens `http://127.0.0.1:7878` in your browser. Double-click a resource to follow
@@ -33,27 +33,31 @@ the dataset. No dataset download or database setup is needed.
 To explore your own local RDF file, pass its path:
 
 ```sh
-uvx rdfscope@0.1.0 data.ttl
+uvx rdfscope@0.1.1 data.ttl
 ```
 
 Or connect to a SPARQL endpoint (replace the example URL with yours):
 
 ```sh
-uvx rdfscope@0.1.0 --endpoint https://example.org/sparql
+uvx rdfscope@0.1.1 --endpoint https://example.org/sparql
 ```
+
+In the connection dialog, you can optionally paste any resource IRI from the
+graph as your starting point. RDFscope opens that resource and its direct
+connections; the IRI does not need to be a designated root.
 
 Press Ctrl+C in the terminal to stop the server. Each new process starts a fresh
 session; save a workspace in the interface if you want to keep your investigation.
 After the first download, cached local-file sessions can run offline with
-`uvx --offline rdfscope@0.1.0 data.ttl`.
+`uvx --offline rdfscope@0.1.1 data.ttl`.
 
 ## Install
 
 For regular use, install the standalone application from PyPI:
 
 ```sh
-uv tool install rdfscope==0.1.0
-# Or: pipx install rdfscope==0.1.0
+uv tool install rdfscope==0.1.1
+# Or: pipx install rdfscope==0.1.1
 rdfscope data.ttl
 ```
 
@@ -64,7 +68,7 @@ and Apple Silicon), and Windows (x86-64). The installer needs Python 3.10 or new
 Or install through Cargo with Rust 1.98 or newer:
 
 ```sh
-cargo install rdfscope --version 0.1.0 --locked
+cargo install rdfscope --version 0.1.1 --locked
 ```
 
 Registry source packages include the compiled interface, so Cargo installs and
@@ -118,7 +122,7 @@ Copy `target/release/rdfscope` to another machine with the same OS and CPU archi
 
 - **Open file:** Turtle, TriG, N-Triples, N-Quads, RDF/XML, and JSON-LD. Drop a file onto the application or use the file dialog. Failed imports leave the current dataset intact.
 - **Find a resource:** search labels or full IRIs and narrow by RDF type. Endpoint mode searches the live dataset in pages of 25; switch to **Loaded data** for the cached sample. Enter a complete IRI to open it directly. The type catalog describes loaded data.
-- **Follow connections:** double-click a node to add its first 25 connections. Use **Browse connections** in the inspector to page through a neighborhood, filter incoming/outgoing relationships and graph scope, and add selected pages to the canvas. Browsing continues independently of the canvas limit. Existing positions stay fixed; arrange, pin, focus, hide, or undo graph changes.
+- **Follow connections:** double-click a node to add its first 25 connections. Use **Browse connections** in the inspector to page through a neighborhood, filter incoming/outgoing relationships and graph scope, follow one exact predicate statement from its named graph, or add the full page. Browsing continues independently of the canvas limit. Existing positions stay fixed; arrange, pin, focus, hide, or undo graph changes.
 - **Inspect RDF:** endpoint resources fetch literal properties on selection, and connection pages hydrate labels and types. Literal values retain their language and datatype. Outgoing and incoming statements identify their named graph. Resource types are shown in the inspector rather than as `rdf:type` edges on the canvas.
 - **Filter:** choose a relationship or named graph, or use the type filter. Filters apply to the resources currently on the canvas. Use SPARQL for full-dataset filtering.
 - **Query:** SELECT, ASK, CONSTRUCT, and DESCRIBE run against the loaded store or connected endpoint. Example queries include named graphs explicitly. Result IRIs can be selected for inspection. Local SPARQL SERVICE requests and SPARQL Update are disabled.

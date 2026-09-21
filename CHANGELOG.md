@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.1]
+
+- Follow one exact predicate statement from its named graph without adding an
+  entire connection page to the canvas.
+- Start endpoint exploration at any valid resource IRI and make the selected
+  starting resource the initial canvas focus.
+- Clarify the endpoint connection flow and distinguish focused exploration from
+  adding all visible statements.
+
 ## [0.1.0]
 
 First public release. RDFscope is early-stage software with alpha maturity;

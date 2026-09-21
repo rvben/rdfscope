@@ -1028,18 +1028,24 @@ table,
   font-size: 10px;
 }
 .connection {
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
   width: 100%;
-  text-align: left;
   padding: 10px 0;
   border-bottom: 1px solid #eef2ec;
 }
-.connection > small {
+.connection-target {
+  min-width: 0;
+  text-align: left;
+}
+.connection-target > small {
   font-size: 10px;
   color: #627565;
   display: block;
 }
-.connection > span {
+.connection-target > span {
   font-size: 12px;
   color: #3e6049;
   display: flex;
@@ -1048,16 +1054,29 @@ table,
   gap: 8px;
   margin-top: 5px;
 }
-.connection > em {
+.connection-target > em {
   font-size: 10px;
   font-style: normal;
   color: #627565;
   display: block;
   margin-top: 5px;
 }
-.connection:hover > span {
+.connection-target:hover > span {
   color: var(--green);
   text-decoration: underline;
+}
+.connection-follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 5px;
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 600;
+}
+.connection-follow:hover {
+  background: var(--control-hover, #f1f5f0);
 }
 .inspector-footer {
   padding: 13px 17px;
@@ -1597,6 +1616,14 @@ tr.selected td {
 }
 .endpoint-form input::placeholder {
   color: #627565;
+}
+.endpoint-form .field-help {
+  display: block;
+  margin-top: 7px;
+  color: #627565;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.55;
 }
 .form-note {
   font-size: 11px;
@@ -2318,16 +2345,22 @@ tr.selected td {
   justify-content: center;
   margin-bottom: 8px;
 }
+.connection-add-guidance {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
 .connection-browser .connection-list {
   padding: 0;
 }
-.connection small {
+.connection-target small {
   display: flex;
   align-items: center;
   gap: 4px;
   overflow-wrap: anywhere;
 }
-.connection small svg {
+.connection-target small svg {
   flex-shrink: 0;
 }
 .connection-browser .limit-note {

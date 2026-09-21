@@ -246,49 +246,53 @@ export default function App() {
     },
     [notify],
   );
-  const reset = useCallback(async () => {
-    epoch.current++;
-    detailRequest.current++;
-    if (vscodeMode) setInspector(false);
-    const s = await api<Summary>("/summary");
-    setSearchScope(s.source === "endpoint" ? "endpoint" : "loaded");
-    setSearchOffset(0);
-    const g = await api<Graph>(
-      s.source === "sample"
-        ? "/graph?center=https%3A%2F%2Fexample.org%2Fknowledge-graphs&limit=20"
-        : s.source === "endpoint"
-          ? "/graph?limit=12"
-          : vscodeMode
-            ? "/graph?limit=12"
-            : "/graph?limit=26",
-    );
-    setSummary(s);
-    setGraph(g);
-    setPositions(layout(g));
-    setPinned(new Set());
-    setHistory([]);
-    setSearch("");
-    setClassFilter("");
-    setPredicate("");
-    setNamedGraph("");
-    setQueryResult(null);
-    setQueryError("");
-    queryRequest.current++;
-    setView("graph");
-    setFitKey((k) => k + 1);
-    const first =
-      g.nodes.find((n) => n.id === "https://example.org/knowledge-graphs") ||
-      [...g.nodes].sort((a, b) => b.degree - a.degree)[0];
-    if (first)
-      void select(
-        first.id,
-        !vscodeMode && !window.matchMedia("(max-width:980px)").matches,
+  const reset = useCallback(
+    async (startAt?: string) => {
+      epoch.current++;
+      detailRequest.current++;
+      if (vscodeMode) setInspector(false);
+      const s = await api<Summary>("/summary");
+      setSearchScope(s.source === "endpoint" ? "endpoint" : "loaded");
+      setSearchOffset(0);
+      const g = await api<Graph>(
+        s.source === "sample"
+          ? "/graph?center=https%3A%2F%2Fexample.org%2Fknowledge-graphs&limit=20"
+          : s.source === "endpoint"
+            ? `/graph?${startAt ? `center=${encodeURIComponent(startAt)}&` : ""}limit=12`
+            : vscodeMode
+              ? "/graph?limit=12"
+              : "/graph?limit=26",
       );
-    else {
-      setSelected(null);
-      setDetail(null);
-    }
-  }, [select]);
+      setSummary(s);
+      setGraph(g);
+      setPositions(layout(g));
+      setPinned(new Set());
+      setHistory([]);
+      setSearch("");
+      setClassFilter("");
+      setPredicate("");
+      setNamedGraph("");
+      setQueryResult(null);
+      setQueryError("");
+      queryRequest.current++;
+      setView("graph");
+      setFitKey((k) => k + 1);
+      const first =
+        g.nodes.find((n) => n.id === startAt) ||
+        g.nodes.find((n) => n.id === "https://example.org/knowledge-graphs") ||
+        [...g.nodes].sort((a, b) => b.degree - a.degree)[0];
+      if (first)
+        void select(
+          first.id,
+          !vscodeMode && !window.matchMedia("(max-width:980px)").matches,
+        );
+      else {
+        setSelected(null);
+        setDetail(null);
+      }
+    },
+    [select],
+  );
   useEffect(() => {
     void reset()
       .catch((e) => notify(e.message, true))
@@ -546,9 +550,12 @@ export default function App() {
     setBusy(true);
     try {
       await api("/connect", { url, token, seed });
-      await reset();
+      const startAt = seed.trim();
+      await reset(startAt || undefined);
       notify(
-        "Connected. Search the endpoint or browse a resource’s connections to fetch more.",
+        startAt
+          ? "Connected at your starting resource. Follow one statement or browse its neighborhood."
+          : "Connected. Search the endpoint or enter any resource IRI to begin.",
       );
     } finally {
       setBusy(false);

@@ -249,3 +249,20 @@ export function mergeGraph(previous: Graph, added: Graph): Graph {
       previous.truncated || added.truncated || omitted || edges.size > 2000,
   };
 }
+
+export function graphForStatement(graph: Graph, statement: Statement): Graph {
+  const target = statement.object.value;
+  const nodeIds = new Set([statement.subject, target]);
+  return {
+    nodes: graph.nodes.filter((node) => nodeIds.has(node.id)),
+    edges: graph.edges.filter(
+      (edge) =>
+        edge.source === statement.subject &&
+        edge.target === target &&
+        edge.predicate === statement.predicate &&
+        edge.graph === statement.graph,
+    ),
+    total: nodeIds.size,
+    truncated: false,
+  };
+}

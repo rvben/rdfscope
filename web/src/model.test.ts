@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { layout, mergeGraph } from "./model";
+import { graphForStatement, layout, mergeGraph } from "./model";
 import type { Graph, Resource } from "./model";
 const resource = (id: string): Resource => ({
   id,
@@ -84,5 +84,49 @@ describe("graph exploration", () => {
   });
   it("produces a repeatable layout", () => {
     expect(layout(graph)).toEqual(layout(graph));
+  });
+  it("keeps only one predicate statement from its named graph", () => {
+    const page: Graph = {
+      nodes: [resource("a"), resource("b"), resource("c")],
+      edges: [
+        {
+          id: "one",
+          source: "a",
+          target: "b",
+          predicate: "p",
+          label: "p",
+          graph: "g1",
+        },
+        {
+          id: "two",
+          source: "a",
+          target: "b",
+          predicate: "p",
+          label: "p",
+          graph: "g2",
+        },
+        {
+          id: "three",
+          source: "a",
+          target: "c",
+          predicate: "q",
+          label: "q",
+          graph: "g1",
+        },
+      ],
+      total: 3,
+      truncated: false,
+    };
+
+    const result = graphForStatement(page, {
+      subject: "a",
+      predicate: "p",
+      object: { kind: "uri", value: "b" },
+      graph: "g2",
+    });
+
+    expect(result.nodes.map((node) => node.id)).toEqual(["a", "b"]);
+    expect(result.edges.map((edge) => edge.id)).toEqual(["two"]);
+    expect(result.truncated).toBe(false);
   });
 });

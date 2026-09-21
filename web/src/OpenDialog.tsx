@@ -68,11 +68,11 @@ export default function OpenDialog({
     >
       <div className="dialog-heading">
         <div>
-          <h2 id="open-title">A new perspective on your data.</h2>
+          <h2 id="open-title">Open RDF data</h2>
           <p>
             {browserMode
               ? "Open your own RDF file. It stays in this browser tab."
-              : "Open a file, or explore a SPARQL endpoint."}
+              : "Open a file, or start anywhere in a graph exposed by a SPARQL endpoint."}
           </p>
         </div>
         <button
@@ -180,7 +180,7 @@ export default function OpenDialog({
           }}
         >
           <label>
-            Endpoint URL
+            SPARQL endpoint URL
             <input
               autoFocus
               type="url"
@@ -191,13 +191,18 @@ export default function OpenDialog({
             />
           </label>
           <label>
-            Start with a resource <span>optional</span>
+            Start at any resource IRI <span>optional</span>
             <input
               type="url"
               value={seed}
               onChange={(e) => setSeed(e.target.value)}
-              placeholder="https://example.org/resource"
+              placeholder="https://example.org/resource/alice"
+              aria-describedby="seed-help"
             />
+            <small id="seed-help" className="field-help">
+              Paste any valid resource URL from the graph. RDFscope opens that
+              resource and its direct connections—there is no required root.
+            </small>
           </label>
           <label>
             Bearer token <span>optional</span>
@@ -210,8 +215,8 @@ export default function OpenDialog({
             />
           </label>
           <p className="form-note">
-            Starts with up to 500 statements. Expanding a resource fetches its
-            neighborhood. Queries are read only.
+            RDFscope sends read-only queries and loads at most 500 statements
+            around your starting resource.
           </p>
           <button
             className="button primary connect-submit"
@@ -223,7 +228,11 @@ export default function OpenDialog({
             ) : (
               <Globe size={15} />
             )}{" "}
-            {busy ? "Connecting…" : "Connect to endpoint"}
+            {busy
+              ? "Connecting…"
+              : seed.trim()
+                ? "Connect and open resource"
+                : "Connect to endpoint"}
             <ArrowRight size={15} />
           </button>
         </form>

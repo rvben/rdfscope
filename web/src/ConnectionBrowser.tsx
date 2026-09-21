@@ -9,7 +9,7 @@ import {
   Plus,
   RefreshCw,
 } from "lucide-react";
-import { api, compact, short } from "./model";
+import { api, compact, graphForStatement, short } from "./model";
 import type { ConnectionPage, Graph, RelationGroups } from "./model";
 
 export default function ConnectionBrowser({
@@ -232,13 +232,19 @@ export default function ConnectionBrowser({
             </p>
           ))}
           {!!page.statements.length && (
-            <button
-              className="button primary add-page"
-              onClick={() => onAdd(page.graph)}
-            >
-              <Plus size={14} />
-              Add this page to graph
-            </button>
+            <>
+              <p className="connection-add-guidance">
+                Follow one statement to keep the canvas focused, or add every
+                result on this page.
+              </p>
+              <button
+                className="button add-page"
+                onClick={() => onAdd(page.graph)}
+              >
+                <Plus size={14} />
+                Add all {page.statements.length} to graph
+              </button>
+            </>
           )}
           <div className="page-controls">
             <button
@@ -263,28 +269,43 @@ export default function ConnectionBrowser({
               const outgoing = s.subject === id,
                 neighbor = outgoing ? s.object.value : s.subject;
               return (
-                <button
-                  className="connection"
-                  key={i}
-                  onClick={() => onSelect(neighbor)}
-                  title={neighbor}
-                >
-                  <small title={s.predicate}>
-                    {outgoing ? (
-                      <ArrowUpRight size={12} />
-                    ) : (
-                      <ArrowDownLeft size={12} />
-                    )}{" "}
-                    {compact(s.predicate)}
-                  </small>
-                  <span>
-                    {label(neighbor)}
-                    <ArrowUpRight size={13} />
-                  </span>
-                  <em title={s.graph}>
-                    {s.graph === "default" ? "Default graph" : compact(s.graph)}
-                  </em>
-                </button>
+                <article className="connection" key={i}>
+                  <button
+                    className="connection-target"
+                    onClick={() => onSelect(neighbor)}
+                    title={neighbor}
+                  >
+                    <small title={s.predicate}>
+                      {outgoing ? (
+                        <ArrowUpRight size={12} />
+                      ) : (
+                        <ArrowDownLeft size={12} />
+                      )}{" "}
+                      {compact(s.predicate)}
+                    </small>
+                    <span>
+                      {label(neighbor)}
+                      <ArrowUpRight size={13} />
+                    </span>
+                    <em title={s.graph}>
+                      {s.graph === "default"
+                        ? "Default graph"
+                        : compact(s.graph)}
+                    </em>
+                  </button>
+                  <button
+                    className="connection-follow"
+                    aria-label={`Follow only this ${compact(s.predicate)} statement`}
+                    title="Add only this statement to the graph"
+                    onClick={() => {
+                      onAdd(graphForStatement(page.graph, s));
+                      onSelect(neighbor);
+                    }}
+                  >
+                    <Plus size={12} />
+                    Follow
+                  </button>
+                </article>
               );
             })}
           </div>

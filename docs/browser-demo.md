@@ -43,11 +43,11 @@ session and asks the visitor to reload with a smaller file.
 
 ## Build and preview
 
-Use a Git checkout, Rust 1.98, Node.js 22.12+ with npm, and wasm-pack 0.14.0:
+Use a Git checkout, the repository Rust toolchain, and Node.js 22.12+ with npm:
 
 ```sh
 rustup target add wasm32-unknown-unknown
-cargo install wasm-pack --version 0.14.0 --locked
+make install-wasm-pack
 make browser-check browser
 cd web
 npx wrangler dev --config ../wrangler.jsonc --ip 127.0.0.1 --port 4173 --local

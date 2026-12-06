@@ -32,6 +32,17 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def maturin_version():
+    manifest = tomllib.loads((ROOT / "pyproject.toml").read_text())
+    versions = [
+        match[1]
+        for requirement in manifest["build-system"]["requires"]
+        if (match := re.fullmatch(r"maturin==([0-9]+\.[0-9]+\.[0-9]+)", requirement))
+    ]
+    require(len(versions) == 1, "Pin one stable maturin version in build-system.requires")
+    return versions[0]
+
+
 def release_version(root=ROOT):
     cargo = tomllib.loads((root / "Cargo.toml").read_text())
     version = cargo["package"]["version"]
@@ -100,6 +111,7 @@ def metadata(github=False, clean=False):
     values = {
         "version": version,
         "python_version": python_version,
+        "maturin_version": maturin_version(),
         "tag": f"v{version}",
         "prerelease": str("-" in version).lower(),
     }
@@ -305,6 +317,7 @@ def main():
     metadata_parser = commands.add_parser("metadata")
     metadata_parser.add_argument("--github", action="store_true")
     metadata_parser.add_argument("--clean", action="store_true")
+    commands.add_parser("maturin-version")
     commands.add_parser("check-artifacts").add_argument("patterns", nargs="+")
     archive = commands.add_parser("archive")
     archive.add_argument("--wheel", type=Path, required=True)
@@ -314,6 +327,8 @@ def main():
     args = parser.parse_args()
     if args.command == "metadata":
         metadata(args.github, args.clean)
+    elif args.command == "maturin-version":
+        print(maturin_version())
     elif args.command == "check-artifacts":
         check_artifacts(args.patterns)
     elif args.command == "archive":

@@ -39,6 +39,7 @@ jobs:
     outputs:
       version: ${{ steps.release.outputs.version }}
       python_version: ${{ steps.release.outputs.python_version }}
+      maturin_version: ${{ steps.release.outputs.maturin_version }}
       tag: ${{ steps.release.outputs.tag }}
       prerelease: ${{ steps.release.outputs.prerelease }}
     steps:
@@ -94,7 +95,7 @@ jobs:
           python-version: "3.12"
       - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
-          maturin-version: v1.14.1
+          maturin-version: v${{ needs.metadata.outputs.maturin_version }}
           rust-toolchain: 1.100.0
           target: ${{ matrix.target }}
           manylinux: ${{ matrix.manylinux }}
@@ -164,7 +165,7 @@ jobs:
           mkdir -p dist
           cp target/package/*.crate dist/
       - name: Build Python source package
-        run: uvx --from maturin==1.14.1 maturin sdist --out dist
+        run: make sdist
       - name: Verify source package contents
         run: python3 scripts/release.py check-artifacts 'dist/*.crate' 'dist/*.tar.gz'
       - name: Build and install from the Python source package

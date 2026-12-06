@@ -1,6 +1,12 @@
 .PHONY: frontend build test core-check dev clean package release-check browser browser-check
 PYTHON ?= python3
-MATURIN ?= uvx --from maturin==1.14.1 maturin
+MATURIN ?= uvx --from maturin==$(shell $(PYTHON) scripts/release.py maturin-version) maturin
+# upd: crates wasm-pack
+WASM_PACK_VERSION := 0.14.0
+# upd: go github.com/rhysd/actionlint
+ACTIONLINT_VERSION := v1.7.12
+# upd: npm npm
+NPM_VERSION := 11.19.1
 
 frontend:
 	cd web && npm ci && npm run build
@@ -53,3 +59,20 @@ browser-check: core-check
 	cargo fmt --all --check
 	cargo test --manifest-path browser/Cargo.toml --locked
 	cargo clippy --manifest-path browser/Cargo.toml --locked --all-targets -- -D warnings
+
+.PHONY: install-dependency-npm dependency-check install-wasm-pack install-actionlint sdist
+dependency-check: frontend test browser-check
+	cd vscode && npm test
+
+install-dependency-npm:
+	@test -n "$(NPM_PREFIX)"
+	npm install --global --prefix "$(NPM_PREFIX)" --ignore-scripts --no-audit --no-fund npm@$(NPM_VERSION)
+
+install-wasm-pack:
+	cargo install wasm-pack --version $(WASM_PACK_VERSION) --locked
+
+install-actionlint:
+	go install github.com/rhysd/actionlint/cmd/actionlint@$(ACTIONLINT_VERSION)
+
+sdist:
+	$(MATURIN) sdist --out dist

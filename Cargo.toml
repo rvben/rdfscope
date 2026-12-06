@@ -44,7 +44,8 @@ browser = ["oxigraph/js"]
 axum = { version = "0.8", features = ["multipart"], optional = true }
 clap = { version = "4.6", features = ["derive"], optional = true }
 oxigraph = { version = "0.5.11", default-features = false }
-reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"], optional = true }
+# The remote client uses the rustls-tls feature and its bundled trust roots.
+reqwest = { version = ">=0.12, <0.13", default-features = false, features = ["json", "rustls-tls", "stream"], optional = true }
 rust-embed = { version = "8.11", features = ["debug-embed"], optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

@@ -12,12 +12,36 @@ permissions:
 
 jobs:
   remediate:
-    uses: rvben/upd/.github/workflows/dependency-remediation.yml@85afbaaadf7b06f4e66613037b223b616b037644 # v0.18.9
+    name: ${{ matrix.group }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - group: rust
+            langs: rust
+            paths: Cargo.toml browser/Cargo.toml
+            allowed: "Cargo.toml Cargo.lock browser/Cargo.toml"
+            branch: security/upd
+          - group: node
+            langs: node
+            paths: web/package.json vscode/package.json
+            allowed: "web/package.json web/package-lock.json vscode/package.json"
+            prepare: make install-dependency-npm NPM_PREFIX="$RUNNER_TEMP/rdfscope-npm" && echo "$RUNNER_TEMP/rdfscope-npm/bin" >> "$GITHUB_PATH"
+            branch: security/upd-node
+          - group: build
+            langs: python
+            paths: pyproject.toml
+            allowed: "pyproject.toml"
+            branch: security/upd-python
+    uses: rvben/upd/.github/workflows/dependency-remediation.yml@9d4076e10086c6ffc40c46ec7cccaee4c015154e # v0.18.10
     with:
-      langs: rust
-      paths: Cargo.toml browser/Cargo.toml
-      allowed-paths: Cargo.toml Cargo.lock browser/Cargo.toml
+      langs: ${{ matrix.langs }}
+      paths: ${{ matrix.paths }}
+      allowed-paths: ${{ matrix.allowed }}
+      branch: ${{ matrix.branch }}
       publish: true
-      validation-command: make PYTHON=python3.12 frontend test browser-check
+      prepare-command: ${{ matrix.prepare || '' }}
+      validation-command: make PYTHON=python3.12 dependency-check
       auto-merge: true
       merge-method: squash

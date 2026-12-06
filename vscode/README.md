@@ -40,7 +40,7 @@ This is a preview extension, using the same RDF engine as RDFscope.
 
 ## Build and try locally
 
-Requires the repository's Rust/Node prerequisites and wasm-pack 0.14.0.
+Requires the repository's Rust/Node prerequisites and wasm-pack (`make install-wasm-pack`).
 From the repository root:
 
 ```sh

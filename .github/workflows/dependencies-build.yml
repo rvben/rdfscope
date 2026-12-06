@@ -1,0 +1,28 @@
+name: Dependency health (build tools)
+
+on:
+  schedule:
+    - cron: "35 9 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  packages: read
+  pull-requests: read
+
+jobs:
+  update:
+    uses: rvben/upd/.github/workflows/dependency-health.yml@9d4076e10086c6ffc40c46ec7cccaee4c015154e # v0.18.10
+    with:
+      upd-version: v0.18.10
+      upd-sha256: 4b650e271aafc865a5f30e8ab90a8c8686e8cd642b5263435eed920e43652297
+      langs: python,annotated
+      paths: pyproject.toml Makefile
+      allowed-paths: "pyproject.toml Makefile"
+      branch: automation/upd-build
+      lock: true
+      max-bump: major
+      validation-command: make PYTHON=python3.12 dependency-check
+      auto-merge: true
+      merge-method: squash

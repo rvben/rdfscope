@@ -14,8 +14,6 @@ jobs:
   remediate:
     uses: rvben/upd/.github/workflows/dependency-remediation.yml@9d4076e10086c6ffc40c46ec7cccaee4c015154e # v0.18.10
     with:
-      upd-version: v0.18.10
-      upd-sha256: 4b650e271aafc865a5f30e8ab90a8c8686e8cd642b5263435eed920e43652297
       langs: python
       paths: pyproject.toml
       allowed-paths: "pyproject.toml"

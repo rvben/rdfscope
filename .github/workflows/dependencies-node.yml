@@ -1,0 +1,29 @@
+name: Dependency health (npm)
+
+on:
+  schedule:
+    - cron: "35 8 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  packages: read
+  pull-requests: read
+
+jobs:
+  update:
+    uses: rvben/upd/.github/workflows/dependency-health.yml@9d4076e10086c6ffc40c46ec7cccaee4c015154e # v0.18.10
+    with:
+      upd-version: v0.18.10
+      upd-sha256: 4b650e271aafc865a5f30e8ab90a8c8686e8cd642b5263435eed920e43652297
+      langs: node
+      paths: web/package.json vscode/package.json
+      allowed-paths: "web/package.json web/package-lock.json vscode/package.json"
+      branch: automation/upd-node
+      lock: true
+      max-bump: major
+      prepare-command: make install-dependency-npm NPM_PREFIX="$RUNNER_TEMP/rdfscope-npm" && echo "$RUNNER_TEMP/rdfscope-npm/bin" >> "$GITHUB_PATH"
+      validation-command: make PYTHON=python3.12 dependency-check
+      auto-merge: true
+      merge-method: squash

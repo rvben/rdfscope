@@ -1,4 +1,4 @@
-name: Dependency health
+name: Dependency health (Rust)
 
 on:
   schedule:
@@ -13,44 +13,16 @@ permissions:
 
 jobs:
   update:
-    name: ${{ matrix.group }}
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        include:
-          - group: rust
-            langs: rust
-            paths: Cargo.toml browser/Cargo.toml
-            allowed: "Cargo.toml Cargo.lock browser/Cargo.toml"
-            branch: automation/upd-github-actions
-          - group: node
-            langs: node
-            paths: web/package.json vscode/package.json
-            allowed: "web/package.json web/package-lock.json vscode/package.json"
-            prepare: make install-dependency-npm NPM_PREFIX="$RUNNER_TEMP/rdfscope-npm" && echo "$RUNNER_TEMP/rdfscope-npm/bin" >> "$GITHUB_PATH"
-            branch: automation/upd-node
-          - group: build
-            langs: python,annotated
-            paths: pyproject.toml Makefile
-            allowed: "pyproject.toml Makefile"
-            branch: automation/upd-build
-          - group: actions
-            langs: actions
-            paths: .github/workflows
-            allowed: ".github/workflows/*.yml"
-            branch: automation/upd-actions
     uses: rvben/upd/.github/workflows/dependency-health.yml@9d4076e10086c6ffc40c46ec7cccaee4c015154e # v0.18.10
     with:
       upd-version: v0.18.10
       upd-sha256: 4b650e271aafc865a5f30e8ab90a8c8686e8cd642b5263435eed920e43652297
-      langs: ${{ matrix.langs }}
-      paths: ${{ matrix.paths }}
-      allowed-paths: ${{ matrix.allowed }}
-      branch: ${{ matrix.branch }}
+      langs: rust
+      paths: Cargo.toml browser/Cargo.toml
+      allowed-paths: "Cargo.toml Cargo.lock browser/Cargo.toml"
+      branch: automation/upd-github-actions
       lock: true
       max-bump: major
-      prepare-command: ${{ matrix.prepare || '' }}
       validation-command: make PYTHON=python3.12 dependency-check
       auto-merge: true
       merge-method: squash

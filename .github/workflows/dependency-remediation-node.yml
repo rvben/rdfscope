@@ -1,0 +1,27 @@
+name: Dependency security remediation (npm)
+
+on:
+  schedule:
+    - cron: "35 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  id-token: write
+
+jobs:
+  remediate:
+    uses: rvben/upd/.github/workflows/dependency-remediation.yml@9d4076e10086c6ffc40c46ec7cccaee4c015154e # v0.18.10
+    with:
+      upd-version: v0.18.10
+      upd-sha256: 4b650e271aafc865a5f30e8ab90a8c8686e8cd642b5263435eed920e43652297
+      langs: node
+      paths: web/package.json vscode/package.json
+      allowed-paths: "web/package.json web/package-lock.json vscode/package.json"
+      branch: security/upd-node
+      publish: true
+      prepare-command: make install-dependency-npm NPM_PREFIX="$RUNNER_TEMP/rdfscope-npm" && echo "$RUNNER_TEMP/rdfscope-npm/bin" >> "$GITHUB_PATH"
+      validation-command: make PYTHON=python3.12 dependency-check
+      auto-merge: true
+      merge-method: squash

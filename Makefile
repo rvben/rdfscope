@@ -2,11 +2,11 @@
 PYTHON ?= python3
 MATURIN ?= uvx --from maturin==$(shell $(PYTHON) scripts/release.py maturin-version) maturin
 # upd: crates wasm-pack
-WASM_PACK_VERSION := 0.14.0
+WASM_PACK_VERSION := 0.15.1
 # upd: go github.com/rhysd/actionlint
 ACTIONLINT_VERSION := v1.7.12
 # upd: npm npm
-NPM_VERSION := 11.19.1
+NPM_VERSION := 12.2.3
 
 frontend:
 	cd web && npm ci && npm run build

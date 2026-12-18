@@ -43,7 +43,7 @@ browser = ["oxigraph/js"]
 [dependencies]
 axum = { version = "0.8", features = ["multipart"], optional = true }
 clap = { version = "4.6", features = ["derive"], optional = true }
-oxigraph = { version = "0.5.13", default-features = false }
+oxigraph = { version = "0.5.14", default-features = false }
 # The remote client uses the rustls-tls feature and its bundled trust roots.
 reqwest = { version = ">=0.12, <0.13", default-features = false, features = ["json", "rustls-tls", "stream"], optional = true }
 rust-embed = { version = "8.14", features = ["debug-embed"], optional = true }

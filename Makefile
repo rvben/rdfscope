@@ -1,4 +1,8 @@
-.PHONY: frontend build test core-check dev clean package release-check browser browser-check
+.PHONY: frontend build test core-check dev clean package release-check browser browser-check msrv
+
+# Minimum supported Rust version, read from Cargo.toml.
+MSRV := $(shell sed -n 's/^rust-version = "\(.*\)"/\1/p' Cargo.toml)
+
 PYTHON ?= python3
 MATURIN ?= uvx --from maturin==$(shell $(PYTHON) scripts/release.py maturin-version) maturin
 # upd: crates wasm-pack
@@ -107,3 +111,7 @@ browser-test:
 # Check the Cloudflare deployment configuration without deploying.
 deploy-check:
 	npx --prefix web wrangler deploy --config wrangler.jsonc --dry-run
+
+# build.rs embeds web/dist, so the frontend is built first.
+msrv: frontend
+	cargo +$(MSRV) check --locked --all-targets

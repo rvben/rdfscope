@@ -96,7 +96,7 @@ jobs:
       - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
           maturin-version: v${{ needs.metadata.outputs.maturin_version }}
-          rust-toolchain: 1.100.0
+          rust-toolchain: 1.100.1
           target: ${{ matrix.target }}
           manylinux: ${{ matrix.manylinux }}
           args: --release --locked --out dist
@@ -150,7 +150,7 @@ jobs:
           path: web/dist
       - uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772
         with:
-          toolchain: 1.100.0
+          toolchain: 1.100.1
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Build and verify the crates.io package
@@ -214,7 +214,7 @@ jobs:
           path: sources
       - uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772
         with:
-          toolchain: 1.100.0
+          toolchain: 1.100.1
       - name: Publish the validated source package
         env:
           VERSION: ${{ needs.metadata.outputs.version }}

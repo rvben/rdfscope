@@ -45,15 +45,12 @@ jobs:
       - name: Install WebAssembly build tool
         run: make install-wasm-pack
       - run: make browser-check browser
-      - run: npm exec --prefix web -- playwright install --with-deps chromium --only-shell
+      - run: make browser-deps PLAYWRIGHT_ARGS=--with-deps
       - name: Check VS Code extension
-        run: |
-          npm --prefix vscode run build -- --reuse-engine
-          npm --prefix vscode test
-          npm --prefix vscode run test:integration
-      - run: npm --prefix web run test:browser
+        run: make vscode-check
+      - run: make browser-test
       - name: Check Cloudflare deployment configuration
-        run: npx --prefix web wrangler deploy --config wrangler.jsonc --dry-run
+        run: make deploy-check
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: browser-demo

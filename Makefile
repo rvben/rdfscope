@@ -61,6 +61,7 @@ browser-check: core-check
 	cargo clippy --manifest-path browser/Cargo.toml --locked --all-targets -- -D warnings
 
 .PHONY: install-dependency-npm dependency-check install-wasm-pack install-actionlint sdist
+.PHONY: web-deps actionlint binary smoke browser-deps vscode-check browser-test deploy-check
 dependency-check: frontend test browser-check
 	cd vscode && npm test
 
@@ -76,3 +77,33 @@ install-actionlint:
 
 sdist:
 	$(MATURIN) sdist --out dist
+
+# CI steps. Each runs exactly what the workflow step it replaces ran.
+web-deps:
+	npm ci --prefix web
+
+actionlint:
+	actionlint
+
+binary:
+	cargo build --release --locked
+
+# Smoke test the embedded application in the release binary.
+smoke:
+	$(PYTHON) scripts/release.py smoke target/release/rdfscope
+
+# Pass PLAYWRIGHT_ARGS=--with-deps on CI runners.
+browser-deps:
+	npm exec --prefix web -- playwright install $(PLAYWRIGHT_ARGS) chromium --only-shell
+
+vscode-check:
+	npm --prefix vscode run build -- --reuse-engine
+	npm --prefix vscode test
+	npm --prefix vscode run test:integration
+
+browser-test:
+	npm --prefix web run test:browser
+
+# Check the Cloudflare deployment configuration without deploying.
+deploy-check:
+	npx --prefix web wrangler deploy --config wrangler.jsonc --dry-run
